@@ -67,6 +67,8 @@ agent *event_end_process(agent *ag)
   }
 
   ++output.n_agents;
+  ++output_ex.n_agents_by_adi[(*ag).adi_quintile-1];
+  ++output_ex.n_agents_created_by_ctime_adi[std::min((int)floor((*ag).time_at_creation), MAX_CTIME-1)][(*ag).adi_quintile-1];
   if(floor((*ag).local_time+(*ag).time_at_creation)>=input.diagnosis.case_detection_start_end_yrs[0] && floor((*ag).time_at_creation)<=input.diagnosis.case_detection_start_end_yrs[1]) ++output_ex.n_agents_CD;
   output.n_COPD+=((*ag).gold>0)*1;
   output.cumul_time+=(*ag).local_time;

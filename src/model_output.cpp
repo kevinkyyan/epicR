@@ -112,6 +112,9 @@ List get_output_ex()
     out["n_Diagnosed_by_ctime_sex"]=AS_MATRIX_INT_SIZE(output_ex.n_Diagnosed_by_ctime_sex,input.global_parameters.time_horizon),
     out["n_Overdiagnosed_by_ctime_sex"]=AS_MATRIX_INT_SIZE(output_ex.n_Overdiagnosed_by_ctime_sex,input.global_parameters.time_horizon),
     out["n_Diagnosed_by_ctime_severity"]=AS_MATRIX_INT_SIZE(output_ex.n_Diagnosed_by_ctime_severity,input.global_parameters.time_horizon),
+    out["n_Diagnosed_by_ctime_adi"]=AS_MATRIX_INT_SIZE(output_ex.n_Diagnosed_by_ctime_adi,input.global_parameters.time_horizon),
+    out["n_agents_by_adi"]=AS_VECTOR_INT(output_ex.n_agents_by_adi),
+    out["n_agents_created_by_ctime_adi"]=AS_MATRIX_INT_SIZE(output_ex.n_agents_created_by_ctime_adi,input.global_parameters.time_horizon),
     out["n_case_detection_by_ctime"]=AS_MATRIX_INT_SIZE(output_ex.n_case_detection_by_ctime,input.global_parameters.time_horizon),
     out["n_case_detection_eligible"]=output_ex.n_case_detection_eligible,
     out["n_diagnosed_true_CD"]=output_ex.n_diagnosed_true_CD,
@@ -235,6 +238,7 @@ void update_output_ex(agent *ag)
       if((*ag).gold>0) output_ex.n_Diagnosed_by_ctime_sex[time][(*ag).sex]+=((*ag).diagnosis>0)*1;
       if((*ag).gold==0) output_ex.n_Overdiagnosed_by_ctime_sex[time][(*ag).sex]+=((*ag).diagnosis>0)*1;
       if((*ag).gold>0) output_ex.n_Diagnosed_by_ctime_severity[time][(*ag).gold]+=((*ag).diagnosis>0)*1;
+      if((*ag).gold>0) output_ex.n_Diagnosed_by_ctime_adi[time][(*ag).adi_quintile-1]+=((*ag).diagnosis>0)*1;
       if((*ag).case_detection>0 && floor((*ag).local_time+(*ag).time_at_creation)>=input.diagnosis.case_detection_start_end_yrs[0] && floor((*ag).local_time+(*ag).time_at_creation)<=input.diagnosis.case_detection_start_end_yrs[1]) output_ex.n_case_detection_by_ctime[time][(*ag).case_detection-1]+=1;
       //if((*ag).local_time>0) output_ex.cumul_time_by_ctime_GOLD[time][((*ag).gold)]+=1;
 #endif
